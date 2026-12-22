@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Roue des prénoms</title>
+<link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f4f5f7;--fg:#202124;--card:#fff;--line:#d5d8dc;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#17181a;--fg:#eceef0;--card:#242628;--line:#3a3d40}}
+:root[data-theme="dark"]{--bg:#17181a;--fg:#eceef0;--card:#242628;--line:#3a3d40}
+*{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:"Quicksand",system-ui,sans-serif;display:flex;flex-wrap:wrap;gap:24px;justify-content:center;align-items:flex-start;padding:24px}
+.wheel{position:relative;width:min(600px,92vw)}
+canvas{width:100%;height:auto;display:block;cursor:pointer;border-radius:50%}
+.pointer{position:absolute;right:-4px;top:50%;transform:translateY(-50%);width:0;height:0;border-top:20px solid transparent;border-bottom:20px solid transparent;border-right:36px solid #c5c8cc;filter:drop-shadow(0 2px 3px rgba(0,0,0,.35))}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;width:min(320px,92vw)}
+h1{font-size:1.3rem;margin:0 0 10px}
+textarea{width:100%;height:240px;border:1px solid var(--line);border-radius:8px;padding:8px;font:inherit;background:var(--bg);color:var(--fg);resize:vertical}
+button{margin-top:10px;width:100%;padding:12px;border:0;border-radius:8px;font:700 1rem "Quicksand",sans-serif;background:#1a73e8;color:#fff;cursor:pointer}
+button.alt{background:transparent;color:var(--fg);border:1px solid var(--line)}
+#res{margin-top:14px;font-size:1.5rem;font-weight:700;min-height:2em;text-align:center}
+small{opacity:.7}
+.home{position:fixed;top:10px;left:12px;font:700 .9rem "Quicksand",sans-serif;color:var(--fg);opacity:.75;text-decoration:none;z-index:5}
+.home:hover{opacity:1;text-decoration:underline}
+</style>
+</head>
+<body>
+<a class="home" href="../index.html#robots">← Mohamed's Robot Lab</a>
+<div class="wheel"><canvas id="c" width="1200" height="1200"></canvas><div class="pointer"></div></div>
+<div class="panel">
+  <h1>Roue des prénoms</h1>
+  <small>Un prénom par ligne. Cliquez sur la roue pour la lancer.</small>
+  <textarea id="names">Robot 1
+Robot 2
+Robot 3
+Robot 4
+Robot 5
+Robot 6
+Robot 7
+Robot 8</textarea>
+  <button id="spin">Tourner</button>
+  <button id="rm" class="alt" disabled>Retirer le gagnant</button>
+  <div id="res"></div>
+</div>
+<script>
+const COLORS=["#2f6fe4","#0a8f1f","#f9ab00","#e8001c"];
+const cv=document.getElementById("c"),ctx=cv.getContext("2d"),W=cv.width,R=W/2-6;
+const ta=document.getElementById("names"),res=document.getElementById("res"),rm=document.getElementById("rm");
+let rot=0,spinning=false,win=-1;
+const list=()=>ta.value.split("\n").map(s=>s.trim()).filter(Boolean);
+function draw(){
+  const n=list(),a=2*Math.PI/Math.max(n.length,1);
+  ctx.clearRect(0,0,W,W);ctx.save();ctx.translate(W/2,W/2);
+  n.forEach((name,i)=>{
+    const s=rot+i*a-Math.PI/2-a/2,e=s+a;
+    ctx.beginPath();ctx.moveTo(0,0);ctx.arc(0,0,R,s,e);ctx.closePath();
+    ctx.fillStyle=COLORS[i%4];ctx.fill();
+    ctx.save();ctx.rotate(s+a/2);
+    ctx.textAlign="right";ctx.textBaseline="middle";
+    ctx.fillStyle=(i%4===1||i%4===2)?"#000":"#fff";
+    ctx.font="700 "+Math.min(54,Math.max(20,600/n.length))+"px Quicksand,sans-serif";
+    ctx.fillText(name,R-28,0);ctx.restore();
+  });
+  ctx.beginPath();ctx.arc(0,0,R,0,7);ctx.lineWidth=3;ctx.strokeStyle="#fff";ctx.stroke();
+  ctx.beginPath();ctx.arc(0,0,58,0,7);ctx.fillStyle="#fff";ctx.fill();
+  ctx.restore();
+}
+function current(){
+  const n=list(),a=2*Math.PI/n.length;
+  let x=(Math.PI/2-rot)/a;x=((Math.round(x)%n.length)+n.length)%n.length;
+  return x;
+}
+function spin(){
+  const n=list();if(spinning||n.length<2)return;
+  spinning=true;rm.disabled=true;res.textContent="";
+  const start=rot,delta=(6+Math.random()*4)*2*Math.PI+Math.random()*2*Math.PI,dur=5000,t0=performance.now();
+  (function f(t){
+    const p=Math.min((t-t0)/dur,1),k=1-Math.pow(1-p,4);
+    rot=start+delta*k;draw();
+    if(p<1)requestAnimationFrame(f);
+    else{spinning=false;win=current();res.textContent="🎉 "+list()[win];rm.disabled=false;}
+  })(t0);
+}
+document.getElementById("spin").onclick=spin;cv.onclick=spin;
+rm.onclick=()=>{const n=list();n.splice(win,1);ta.value=n.join("\n");rot=0;res.textContent="";rm.disabled=true;draw();};
+ta.oninput=()=>{rot=0;draw();};
+draw();document.fonts&&document.fonts.ready.then(draw);
+</script>
+</body>
+</html>

@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mohamed's Robot Lab</title>
+<meta name="description" content="Robotics club projects built by Mohamed.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/site.css">
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <a class="logo" href="#">Mohamed's <span>Robot Lab</span></a>
+    <ul>
+      <li><a href="#robots">Robots</a></li>
+      <li><a href="#education">Education</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#trophies">Trophies</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </div>
+</nav>
+
+<main class="wrap">
+
+  <!-- ================= HERO ================= -->
+  <div class="hero">
+    <div>
+      <h1>Hi, I'm Mohamed! <span class="wave">👋</span></h1>
+      <p>I'm a young maker in my school's robotics club. I love building robots, writing code to make them move, and fixing them when they don't! Here are the things I've built.</p>
+      <a class="btn" href="#robots">See my robots →</a>
+    </div>
+    <!-- Mohamed's photo, with his little robot mascot in the corner -->
+    <div class="portrait">
+    <img class="photo" src="photos/mohamed.jpg" alt="Mohamed smiling, wearing round glasses" width="520" height="638">
+    <svg class="robot" viewBox="0 0 200 220" aria-hidden="true">
+      <line x1="100" y1="22" x2="100" y2="48" stroke="#1b2140" stroke-width="5" stroke-linecap="round"/>
+      <circle class="antenna" cx="100" cy="18" r="10" fill="#ff8a3d"/>
+      <rect x="40" y="48" width="120" height="90" rx="24" fill="#3b6cff"/>
+      <rect x="56" y="66" width="88" height="52" rx="14" fill="#e9efff"/>
+      <circle class="eye" cx="80" cy="90" r="9" fill="#1b2140"/>
+      <circle class="eye" cx="120" cy="90" r="9" fill="#1b2140"/>
+      <path d="M84 106 Q100 116 116 106" stroke="#1b2140" stroke-width="4" fill="none" stroke-linecap="round"/>
+      <rect x="28" y="80" width="12" height="28" rx="6" fill="#22c39a"/>
+      <rect x="160" y="80" width="12" height="28" rx="6" fill="#22c39a"/>
+      <rect x="58" y="146" width="84" height="50" rx="14" fill="#8b5cf6"/>
+      <circle cx="82" cy="171" r="7" fill="#ffc940"/><circle cx="100" cy="171" r="7" fill="#22c39a"/><circle cx="118" cy="171" r="7" fill="#ff8a3d"/>
+      <rect x="66" y="196" width="22" height="18" rx="6" fill="#1b2140"/><rect x="112" y="196" width="22" height="18" rx="6" fill="#1b2140"/>
+    </svg>
+    </div>
+  </div>
+
+  <!-- ================= STATS (update the numbers) ================= -->
+  <div class="stats">
+    <div class="stat"><b>4</b><span>Robots built</span></div>
+    <div class="stat"><b>2</b><span>Competitions</span></div>
+    <div class="stat"><b>500+</b><span>Lines of code</span></div>
+    <div class="stat"><b>∞</b><span>Screws lost</span></div>
+  </div>
+
+  <!-- ================= ROBOTS / PROJECTS =================
+       To add a project: copy one <article class="card"> ... </article> block
+       into the right group (Python, Scratch, Arduino or Web) and update the "N projects" count.
+       To use a photo: put it in an images/ folder and replace the emoji with
+       <img src="images/your-photo.jpg" alt="Description of the robot">          -->
+  <section id="robots">
+    <h2>🤖 My Robots</h2>
+    <p class="sub">Projects from the robotics club, grouped by what I used to program them.</p>
+    <div class="group g-py">
+      <h3 class="group-title"><span>🐍</span> Python <small>1 project on the way</small></h3>
+      <div class="projects">
+        <article class="card soon">
+          <div class="pic bg-py">🐍</div>
+          <div class="body">
+            <h3>Coming soon…</h3>
+            <p>I'm learning Python right now. My first Python robot project will appear here!</p>
+          </div>
+        </article>
+      </div>
+    </div>
+
+    <div class="group g-scratch">
+      <h3 class="group-title"><span>🧩</span> Scratch <small>1 project</small></h3>
+      <div class="projects">
+        <article class="card">
+          <div class="pic bg3"><span class="date">May 2026</span>🧱</div>
+          <div class="body">
+            <h3>Obstacle-Avoiding Robot</h3>
+            <p>A LEGO robot that sees walls with an ultrasonic sensor and turns away before crashing.</p>
+            <div class="learned">💡 <b>What I learned:</b> measuring distance with sound, and loops.</div>
+            <div class="chips"><span class="chip">LEGO</span><span class="chip">Ultrasonic sensor</span><span class="chip">Scratch</span></div>
+            <div class="links"><a href="#">▶ Video</a></div>
+          </div>
+        </article>
+      </div>
+    </div>
+
+    <div class="group g-arduino">
+      <h3 class="group-title"><span>🔌</span> Arduino <small>3 projects</small></h3>
+      <div class="projects">
+        <article class="card">
+          <div class="pic bg1"><span class="date">Nov 2026</span>🚗</div>
+          <div class="body">
+            <h3>Line-Follower Car</h3>
+            <p>A small car that follows a black line on the floor using two light sensors.</p>
+            <div class="learned">💡 <b>What I learned:</b> how sensors read light and dark, and how to use “if / else” in code.</div>
+            <div class="chips"><span class="chip">Arduino</span><span class="chip">IR sensors</span><span class="chip">C++</span></div>
+            <div class="links"><a href="#">▶ Video</a><a href="#">💾 Code</a></div>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="pic bg2"><span class="date">Sep 2026</span>🦾</div>
+          <div class="body">
+            <h3>Robotic Arm</h3>
+            <p>An arm with 3 servo motors that can pick up and move small objects.</p>
+            <div class="learned">💡 <b>What I learned:</b> how servo motors turn to an exact angle.</div>
+            <div class="chips"><span class="chip">Servo motors</span><span class="chip">Cardboard</span><span class="chip">Arduino</span></div>
+            <div class="links"><a href="#">▶ Video</a><a href="#">📷 Photos</a></div>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="pic bg4"><span class="date">Feb 2026</span>💡</div>
+          <div class="body">
+            <h3>Traffic Light</h3>
+            <p>My very first project: three LEDs that change like a real traffic light.</p>
+            <div class="learned">💡 <b>What I learned:</b> how to wire an LED and use delays in code.</div>
+            <div class="chips"><span class="chip">LEDs</span><span class="chip">Breadboard</span><span class="chip">Arduino</span></div>
+            <div class="links"><a href="#">💾 Code</a></div>
+          </div>
+        </article>
+      </div>
+    </div>
+
+    <div class="group g-web">
+      <h3 class="group-title"><span>🌐</span> Web games (HTML / JavaScript) <small>1 project</small></h3>
+      <div class="projects">
+        <article class="card">
+          <div class="pic bg-web"><span class="date">Dec 2026</span>🎡</div>
+          <div class="body">
+            <h3>Roue des prénoms</h3>
+            <p>A spinning wheel game: type some names, click the wheel, and it picks a winner at random!</p>
+            <div class="learned">💡 <b>What I learned:</b> drawing a wheel on an HTML canvas and animating it with JavaScript.</div>
+            <div class="chips"><span class="chip">HTML</span><span class="chip">JavaScript</span><span class="chip">Canvas</span></div>
+            <div class="links"><a href="games/roue-des-prenoms.html">▶ Play</a></div>
+          </div>
+        </article>
+      </div>
+    </div>
+
+  </section>
+
+  <!-- ================= EDUCATION =================
+       One <a class="subject"> card per school subject; each links to its own page
+       (francais.html, math.html). To add a subject, copy a card, give it a colour class
+       (see .subject.fr / .subject.math in css/site.css) and create its page. -->
+  <section id="education">
+    <h2>📚 Education</h2>
+    <p class="sub">What I'm learning at school this year.</p>
+    <div class="subjects">
+
+      <a class="subject fr" href="francais.html">
+        <div class="top"><span class="ico">📖</span><div><h3>Français</h3><small>1st term · Sep – Nov 2026</small></div></div>
+        <div class="body">
+          <p>What I studied this term:</p>
+          <ul class="topics">
+            <li><b>Lecture</b><span>Stories about work, courage and respecting others</span></li>
+            <li><b>Grammaire</b><span>Common and proper nouns, pronouns, possessive and demonstrative determiners, types of sentences</span></li>
+            <li><b>Conjugaison</b><span>Present, simple future and the imperative</span></li>
+            <li><b>Orthographe</b><span>The homophones « a » and « à »</span></li>
+            <li><b>Écriture</b><span>Writing a story: beginning, middle and end</span></li>
+          </ul>
+          <span class="open">Open my Français page →</span>
+        </div>
+      </a>
+
+      <a class="subject math soon" href="math.html">
+        <div class="top"><span class="ico">➗</span><div><h3>Math</h3><small>Coming soon</small></div></div>
+        <div class="body">
+          <p>My math lessons and exercises will appear here soon!</p>
+          <span class="open">Open my Math page →</span>
+        </div>
+      </a>
+
+    </div>
+  </section>
+
+  <!-- ================= SKILLS (width: % = how confident he feels) ================= -->
+  <section id="skills">
+    <h2>🛠️ My Skills</h2>
+    <p class="sub">Things I can do — and I'm still learning!</p>
+    <div class="skills">
+      <div class="skill"><span class="ico">🧩</span><div style="flex:1"><b>Scratch</b><div class="bar"><i style="width:85%"></i></div></div></div>
+      <div class="skill"><span class="ico">🔌</span><div style="flex:1"><b>Arduino</b><div class="bar"><i style="width:65%"></i></div></div></div>
+      <div class="skill"><span class="ico">🧱</span><div style="flex:1"><b>LEGO Robotics</b><div class="bar"><i style="width:80%"></i></div></div></div>
+      <div class="skill"><span class="ico">⚡</span><div style="flex:1"><b>Electronics</b><div class="bar"><i style="width:50%"></i></div></div></div>
+      <div class="skill"><span class="ico">🐍</span><div style="flex:1"><b>Python</b><div class="bar"><i style="width:30%"></i></div></div></div>
+      <div class="skill"><span class="ico">🤝</span><div style="flex:1"><b>Teamwork</b><div class="bar"><i style="width:90%"></i></div></div></div>
+    </div>
+  </section>
+
+  <!-- ================= TROPHIES / EVENTS ================= -->
+  <section id="trophies">
+    <h2>🏆 Competitions & Events</h2>
+    <p class="sub">Places where my robots showed what they can do.</p>
+    <ul class="timeline">
+      <li><time>Season 2025–26</time><b><a href="https://www.first-lego-league.org/" target="_blank" rel="noopener">FIRST LEGO League</a></b><span>I took part in the 2025–26 season with my club team: we designed, built and programmed a LEGO robot to solve missions on the competition table.</span></li>
+      <li><time>Mmm 2026</time><b>Club Open Day</b><span>I showed the robotic arm to parents and visitors.</span></li>
+    </ul>
+  </section>
+
+  <!-- ================= CONTACT (use a PARENT's email) ================= -->
+  <section id="contact">
+    <div class="contact">
+      <h2>Want to say hi? 📬</h2>
+      <p>Questions about my robots? My parents can pass along your message.</p>
+      <a class="btn" href="mailto:parent-email@example.com">Send a message</a>
+    </div>
+  </section>
+
+</main>
+
+<footer>Built with ❤️ and lots of batteries · © 2026 Mohamed</footer>
+
+</body>
+</html>
