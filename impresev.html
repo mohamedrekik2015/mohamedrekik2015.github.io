@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Impresev Vidéo</title>
+<link rel="icon" href="logo.jpg">
+<meta name="claude:search" content="Impresev Vidéo est un réseau de partage de vidéos, shorts, images, liens YouTube et débats. On publie, on regarde et on commente, avec des règles de respect. Le style est coloré avec un logo en bulle de dialogue.">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#eef3ff;--card:#fff;--ink:#07144f;--soft:#4a5788;--line:#c5d3fa;--acc:#0645d6;--on:#fff;color-scheme:light;box-sizing:border-box;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#040b33;--card:#0c1a5c;--ink:#fff;--soft:#b4c2f2;--line:#22388f;--acc:#38c6ff;--on:#040b33;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#040b33;--card:#0c1a5c;--ink:#fff;--soft:#b4c2f2;--line:#22388f;--acc:#38c6ff;--on:#040b33;color-scheme:dark}
+*{box-sizing:inherit}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Sora,system-ui,sans-serif}
+#feed{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(280px,100%),1fr));gap:20px;align-items:start}
+#feed article{background:none;padding:0;margin:0}
+#feed h2{font-size:1rem;margin:8px 0 2px}
+#feed video,#feed img,.thumb{aspect-ratio:16/9}
+#feed .short video{aspect-ratio:9/16}
+.thumb{display:grid;place-content:center;text-align:center;background:#000;color:#fff;border-radius:12px;text-decoration:none}
+.thumb b{display:block;font-size:3rem;color:#ff4e45}
+summary{cursor:pointer;color:var(--soft)}
+#open{margin-left:auto}
+header,nav,main{max-width:1200px;margin:auto;padding:12px 16px}
+header{display:flex;align-items:center;gap:10px}
+h1{margin:0;font-size:1.4rem}
+nav{display:flex;gap:8px;overflow-x:auto}
+input,textarea,select,button{font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:12px;padding:9px 12px;max-width:100%}
+button{cursor:pointer;white-space:nowrap}
+.on,.go{background:var(--acc);color:var(--on);border-color:var(--acc);font-weight:700}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+article,#form{background:var(--card);border-radius:18px;padding:14px;margin-bottom:16px;overflow-wrap:anywhere}
+#form{display:grid;gap:8px}
+video,img{display:block;width:100%;max-height:70vh;object-fit:contain;background:#000;border-radius:12px}
+.short video{aspect-ratio:9/16;max-width:320px;margin:auto}
+small,p.note{color:var(--soft)}
+a{color:var(--acc);font-weight:700}
+.row{display:flex;gap:8px;margin-top:8px}.row input{flex:1;min-width:0}
+header{background:linear-gradient(225deg,#0a8cff,#0645d6 40%,#06166b);color:#fff;border-radius:0 0 24px 24px}
+.go,.on{background:#ffd60a;color:#07144f;border-color:#ffd60a}
+h1 span{color:#ffd60a}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<header>
+<img src="logo.jpg" alt="Logo Impresev Vidéo" style="width:56px;height:56px;border-radius:12px;background:none">
+<h1>Impresev <span>Vidéo</span></h1>
+<button id="open" class="go">+ Publier</button>
+</header>
+<nav><input id="q" type="search" placeholder="Rechercher un titre ou un pseudo" aria-label="Rechercher" style="width:100%"></nav>
+<nav id="nav"></nav>
+<main>
+<p class="note">Chacun peut donner son avis, y compris sur les Palestiniens et les Israéliens. Sont interdits : la haine contre un peuple ou une religion, les appels à la violence, les menaces et les images choquantes.</p>
+<div id="form" hidden>
+<select id="kind" aria-label="Type de publication"><option value="video">Vidéo</option><option value="short">Short</option><option value="image">Image</option><option value="youtube">Lien YouTube</option><option value="debat">Débat</option></select>
+<input id="name" placeholder="Votre pseudo" maxlength="30">
+<input id="title" placeholder="Titre" maxlength="100">
+<textarea id="text" placeholder="Votre message (facultatif)" maxlength="2000"></textarea>
+<input id="file" type="file">
+<input id="link" type="url" placeholder="https://www.youtube.com/watch?v=…">
+<button class="go" id="post">Publier</button>
+</div>
+<p id="msg" role="status">Connexion…</p>
+<div id="feed"></div>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+const el=(t,x,c)=>{const e=document.createElement(t);if(x)e.textContent=x;if(c)e.className=c;return e};
+const tabs={all:'Tout',video:'Vidéos',short:'Shorts',image:'Images',youtube:'YouTube',debat:'Débats',chaine:'Chaîne Impresev'};
+let tab='all',posts=[],coms=[],db,assets,mod=false;
+const say=t=>$('msg').textContent=t,cards=new Map();
+const yt=u=>/^https:\/\/((www\.|m\.)?youtube\.com|youtu\.be)\//.test(u);
+for(const k in tabs){const b=el('button',tabs[k],k===tab?'on':'');b.onclick=()=>{tab=k;[...$('nav').children].forEach(c=>c.className=c===b?'on':'');draw()};$('nav').append(b)}
+function fields(){const k=$('kind').value;$('file').hidden=k==='youtube'||k==='debat';$('file').accept=k==='image'?'image/*':'video/*';$('file').value='';$('link').hidden=k!=='youtube'}
+$('kind').onchange=fields;fields();
+$('q').oninput=()=>draw();
+$('open').onclick=()=>{$('form').hidden=!$('form').hidden};
+function card(p){
+const a=el('article','',p.kind);a.append(el('h2',p.title),el('small',(p.name||'Anonyme')+', '+new Date(p.date).toLocaleDateString('fr-FR')));
+if(p.text)a.append(el('p',p.text));
+if(p.asset){const m=el(p.kind==='image'?'img':'video');m.src='/_blob/'+encodeURIComponent(p.asset)+(p.kind==='image'?'':'#t=0.5');a.prepend(m);if(p.kind==='image')m.alt=p.title;else{m.controls=true;m.playsInline=true;m.preload='metadata'}}
+if(p.link&&yt(p.link)){const l=el('a','','thumb');l.append(el('b','▶'),el('span','Regarder sur YouTube'));l.href=p.link;l.target='_blank';l.rel='noopener';a.prepend(l)}
+const list=el('div'),row=el('div','','row'),i=el('input'),b=el('button','Commenter');
+i.placeholder='Votre commentaire';i.maxLength=500;
+b.onclick=async()=>{const t=i.value.trim();if(!t||!db)return;try{await db.doc('comments/'+crypto.randomUUID()).set({post:p.id,text:t,name:$('name').value.trim(),date:Date.now()});i.value=''}catch(e){say('Commentaire non publié. Vérifiez votre droit d’écriture.')}};
+row.append(i,b);const det=el('details');det.append(el('summary','Commentaires'),list,row);a.append(det);
+
+if(mod){const d=el('button','Supprimer');d.onclick=async()=>{if(d.textContent==='Supprimer'){d.textContent='Confirmer';return}try{await db.doc('posts/'+p.id).delete()}catch(e){say('Suppression impossible.')}};a.append(d)}
+return{a,list}}
+function draw(){
+const shown=posts.filter(p=>(tab==='all'||(tab==='chaine'?(p.name||'').toLowerCase()==='impresev':p.kind===tab))&&(p.title+' '+(p.name||'')+' '+(p.text||'')).toLowerCase().includes($('q').value.trim().toLowerCase())).sort((a,b)=>b.date-a.date);
+const nodes=shown.map(p=>{let c=cards.get(p.id);if(!c)cards.set(p.id,c=card(p));
+c.list.replaceChildren(...coms.filter(m=>m.post===p.id).sort((a,b)=>a.date-b.date).map(m=>{const d=el('p',(m.name||'Anonyme')+' : '+m.text);if(mod){const x=el('button','Retirer');x.onclick=()=>db.doc('comments/'+m.id).delete().catch(()=>say('Suppression impossible.'));d.append(' ',x)}return d}));return c.a});
+const f=$('feed');[...f.children].forEach(n=>{if(!nodes.includes(n))n.remove()});
+nodes.forEach((n,i)=>{if(f.children[i]!==n)f.insertBefore(n,f.children[i]||null)});
+if(db)say(nodes.length?'':$('q').value.trim()?'Aucun résultat pour cette recherche.':'Rien ici pour le moment. Soyez le premier à publier.')}
+$('post').onclick=async()=>{
+const k=$('kind').value,title=$('title').value.trim(),f=$('file').files[0],link=$('link').value.trim();
+if(!db)return say('Le partage n’est pas disponible ici.');
+if(!title)return say('Ajoutez un titre.');
+if(k==='youtube'&&!yt(link))return say('Collez un lien YouTube commençant par https://');
+const needs=k==='video'||k==='short'||k==='image';
+if(needs&&!assets)return say('Vous ne pouvez pas envoyer de fichiers ici.');
+if(needs&&!f)return say('Choisissez un fichier.');
+if(needs&&f.size>32*1024*1024)return say('Fichier trop lourd : 32 Mo au maximum.');
+$('post').disabled=true;say('Envoi…');
+try{
+const p={kind:k,title,name:$('name').value.trim(),text:$('text').value.trim(),date:Date.now()};
+if(needs)p.asset=(await assets.upload(f)).id;
+if(k==='youtube')p.link=link;
+await db.doc('posts/'+crypto.randomUUID()).set(p);
+$('title').value=$('text').value=$('link').value=$('file').value='';say('Publié.');
+}catch(e){say('Publication impossible : '+(e.message||'réessayez.'))}
+$('post').disabled=false};
+(async()=>{
+if(!window.claude)return say('Le partage n’est pas disponible ici.');
+const [d,a,u]=await Promise.all([claude.use('db'),claude.use('assets'),claude.use('user')]);
+db=d;assets=a;mod=(await u?.canEdit())??false;
+if(!db)return say('Connectez-vous pour voir et publier.');
+const read=s=>s.docs.map(x=>({...x.data(),id:x.id})),fail=()=>say('Chargement impossible.');
+db.collection('posts').onSnapshot(s=>{posts=read(s);draw()},fail);
+db.collection('comments').onSnapshot(s=>{coms=read(s);draw()},fail);
+})();
+</script>
+</body>
+</html>
